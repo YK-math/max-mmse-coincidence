@@ -1,0 +1,99 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The maximal MMSE under one constraint touches the Gaussian bound only at zero"
+  description: >-
+    For an n-dimensional input of power at most one per coordinate, observed in Gaussian noise, whose minimum mean square
+    error at s is at most beta/(1 + beta s) with 0 < beta < 1, the maximal error at u is 1 at u = 0, strictly below
+    1/(1 + u) for every u > 0, and equal to beta/(1 + beta u) for u >= s.
+  authors:
+    - name: "Yoshitsugu Kojima"
+      github: "YK-math"
+      orcid: "0009-0001-7629-4055"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Yoshitsugu Kojima"
+
+classification:
+  arxiv: [cs.IT, math.IT, math.PR]
+  msc2020: [94A15, 62B10, 60E10]
+
+sources:
+  - title: "Informal proof generated with the AI system Astra 6.3 (unpublished)"
+    type: other
+    relationship: adapts
+    note: "Theorem 4 of a longer note on Gaussian estimation. Only this theorem is formalized."
+  - title: "On Communication through a Gaussian Channel with an MMSE Disturbance Constraint"
+    type: paper
+    relationship: background
+    url: "https://arxiv.org/abs/1603.07628"
+    note: >-
+      A. Dytso, R. Bustin, D. Tuninetti, N. Devroye, H. V. Poor and S. Shamai (Shitz). Source of the max-MMSE problem
+      (Definition 2), of the case u >= s (equation (12)), and of the form (14) with the width (16).
+  - title: "On the Minimum Mean p-th Error in Gaussian Noise Channels and its Applications"
+    type: paper
+    relationship: background
+    url: "https://arxiv.org/abs/1607.01461"
+    note: "The same authors. Improved upper bounds for the same problem."
+
+status:
+  scope: >-
+    The three-part description of the maximal error in every finite dimension, and the statement that it equals 1/(1 + u)
+    on [0, a] only for a = 0. The value for 0 < u < s, the limit as the dimension grows, and the cases beta = 0 and
+    beta = 1 are not included.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["Astra 6.3"]
+      framework: "Astra"
+      tool_setup: "AI-generated theorem and informal proof"
+    - method: agent
+      models: ["Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Replacement of the weak compactness argument by a quantitative one; Lean definitions, statements, and proofs;
+        literature check; preparation of the Challenge, Solution, and metadata files
+  notes: >-
+    The theorem, the proofs, the Lean code, and this documentation were produced primarily by AI systems
+    at the request of the maintainer. No human expert has checked them.
+
+fidelity:
+  divergences: >-
+    Inputs are represented by their laws. The input is assumed to have a finite second moment, and the power constraint is
+    stated as E|X|^2 <= n. The conclusion about equations (14) and (16) of arXiv:1603.07628 is stated as an equivalence:
+    the maximal error equals 1/(1 + u) on [0, a] if and only if a = 0.
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Claude (AI system)"
+  notes: >-
+    An AI system compared the formal statements with the informal theorem and with Definition 2 of arXiv:1603.07628.
+    No human expert has reviewed the work, and it has not been peer reviewed.
+
+alignment:
+  namespace: MaxMMSE
+  statements:
+    - source: "The error of an isotropic Gaussian input"
+      lean: "MaxMMSE.mmse_gaussian"
+      module: Solution
+      status: proved
+    - source: "The supremum is a genuine least upper bound"
+      lean: "MaxMMSE.maxMMSE_isLUB"
+      module: Solution
+      status: proved
+    - source: "Theorem 4 of the note, equation (16)"
+      lean: "MaxMMSE.maxMMSE_profile"
+      module: Solution
+      status: proved
+    - source: "Theorem 4 of the note, the consequence for equation (14) of arXiv:1603.07628"
+      lean: "MaxMMSE.coincidence_iff"
+      module: Solution
+      status: proved
+
+acknowledgements: "Lean, Mathlib, and the Palomar submission template."
